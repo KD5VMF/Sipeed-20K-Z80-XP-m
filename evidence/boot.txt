@@ -1,0 +1,17 @@
+  +--------------------------------------------------------------+
+  |  FigTroniX Z80                           System BIOS   1.1   |
+  +--------------------------------------------------------------+
+
+  Processor      TV80 Z80 compatible     6.75 MHz
+  Memory         64 KiB on chip
+  Display        HDMI  80 x 25           Green monochrome
+  Console        USB serial              115200 8N1
+
+  Testing RAM    [########################]  48 KiB checked  (1000h-CFFFh)
+  Booting        CP/M 2.2 from MicroSD ...
+  Drives         A system    B assembly    C BASIC    D work
+  --------------------------------------------------------------
+  HELP for commands     TYPE A:LAB.TXT for the test lab
+
+
+A>

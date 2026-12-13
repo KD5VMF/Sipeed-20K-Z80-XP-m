@@ -1,0 +1,7 @@
+        CSEG
+START:  LD      DE,MSG
+        LD      C,9
+        CALL    5
+        JP      0
+MSG:    DB      'Z80 assembly is running!',13,10,'$'
+        END     START

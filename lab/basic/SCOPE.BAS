@@ -1,0 +1,19 @@
+10 REM Plot sine and cosine against a central time axis
+20 PRINT "SCOPE / SINE *   COSINE + ["
+30 E=0
+40 FOR I%=0 TO 18
+50 T=I%*PI/9:S=SIN(T):C=COS(T)
+60 E=E+ABS(1-S*S-C*C)
+70 X%=INT(30.5+S*28):Y%=INT(30.5+C*28)
+80 L$=""
+90 FOR J%=0 TO 60
+100 A$=" "
+110 IF J%=30 THEN A$="|"
+120 IF J%=X% THEN A$="*"
+130 IF J%=Y% THEN A$="+"
+140 L$=L$+A$
+150 NEXT J%
+160 PRINT L$
+170 NEXT I%
+180 PRINT "] SUM OF UNIT CIRCLE ERRORS ";E
+190 IF E<0.0001 THEN PRINT "PASS" ELSE PRINT "FAIL"

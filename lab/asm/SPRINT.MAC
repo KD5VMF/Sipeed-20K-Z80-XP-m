@@ -1,0 +1,33 @@
+; 32 x 65536 16-bit additions. Time from [ to ].
+        CSEG
+START:  LD DE,TITLE
+        LD C,9
+        CALL 5
+        LD HL,1234H
+        LD DE,0101H
+        LD A,32
+OUTER:  LD BC,0
+INNER:  ADD HL,DE
+        DEC BC
+        EX AF,AF'
+        LD A,B
+        OR C
+        JR Z,NEXT
+        EX AF,AF'
+        JR INNER
+NEXT:   EX AF,AF'
+        DEC A
+        JR NZ,OUTER
+        LD DE,1234H
+        OR A
+        SBC HL,DE
+        LD DE,GOOD
+        JR Z,SHOW
+        LD DE,BAD
+SHOW:   LD C,9
+        CALL 5
+        JP 0
+TITLE:  DB 'SPRINT / 2097152 ADD HL,DE [','$'
+GOOD:   DB '] PASS  HL=1234',13,10,'$'
+BAD:    DB '] FAIL',13,10,'$'
+        END START

@@ -1,0 +1,10 @@
+10 REM Nilakantha series - alternating corrections to 3
+20 PRINT "PI / 1000 FLOATING POINT TERMS ["
+30 P=3:S=4
+40 FOR I=2 TO 2000 STEP 2
+50 P=P+S/(I*(I+1)*(I+2))
+60 S=-S
+70 NEXT I
+80 PRINT "] PI = ";P
+90 PRINT "ERROR = ";ABS(P-PI)
+100 IF ABS(P-PI)<0.00001 THEN PRINT "PASS" ELSE PRINT "FAIL"

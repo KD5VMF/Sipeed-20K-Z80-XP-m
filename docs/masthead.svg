@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="282" viewBox="0 0 1200 282" role="img" aria-labelledby="title">
+<title id="title">FigTroniX Z80 — CP/M 2.2 for the Sipeed Tang Primer 20K Dock</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.4"><stop stop-color="#03130f"/><stop offset="1" stop-color="#0b3628"/></linearGradient>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.1" fill="#4e996f" opacity=".32"/></pattern>
+ <pattern id="scan" width="8" height="5" patternUnits="userSpaceOnUse"><path d="M0 0H8" stroke="#112c1f" stroke-width="1.4" opacity=".35"/></pattern>
+</defs>
+<rect width="1200" height="282" rx="20" fill="url(#bg)"/>
+<path d="M620 0H1200V282H620Z" fill="url(#grid)"/>
+<g font-family="DejaVu Sans Mono,monospace">
+<text x="54" y="54" font-size="20" letter-spacing="4" fill="#8ee9b1">KD5VMF  /  FPGA COMPUTERS</text>
+<text x="48" y="151" font-size="89" font-weight="bold" fill="#e5ffed">FigTroniX<tspan fill="#39ff75"> Z80</tspan></text>
+<text x="54" y="206" font-size="27" fill="#b5f2c6">CP/M 2.2 on the Tang Primer 20K Dock</text>
+<path d="M54 242H733" stroke="#37745c" stroke-width="2"/><path d="M54 242H198" stroke="#39ff75" stroke-width="4"/>
+<g transform="translate(835,35)">
+<rect width="304" height="209" rx="24" fill="#08221a" stroke="#61ba8e" stroke-width="3"/>
+<rect x="16" y="15" width="272" height="153" rx="16" fill="#000d08" stroke="#214b35" stroke-width="3"/>
+<g fill="#39ff75"><text x="36" y="77" font-size="42" font-weight="bold">A&gt;DIR</text><rect x="171" y="72" width="24" height="6"/>
+<text x="38" y="122" font-size="18">ASM  BASIC  ZSM4</text></g>
+<rect x="16" y="15" width="272" height="153" rx="16" fill="url(#scan)"/>
+<circle cx="264" cy="188" r="5" fill="#39ff75"/><path d="M29 188h74m10 0h23" stroke="#50876b" stroke-width="6"/>
+</g></g></svg>

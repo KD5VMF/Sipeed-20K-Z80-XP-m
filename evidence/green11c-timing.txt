@@ -1,0 +1,6 @@
+Setup 0
+Hold 0
+['clk 27.000(MHz) 55.564(MHz)', 'usb 60.002(MHz) 87.881(MHz)', 'pix 74.250(MHz) 88.312(MHz)']
+Logic                       | 4419/20736                          |  22%
+BSRAM                       | 44/46                               | 96%
+rPLL          | 1/4           | 25%

@@ -1,0 +1,21 @@
+                    FIGTRONIX   /   Z80 TEST LAB
+  ---------------------------------------------------------------
+  B:   Type a program name at B> to run its .COM file.
+       RAMSCAN    32 KiB transient RAM, two complementary patterns
+       SPRINT     2,097,152 register additions plus loop overhead
+       BLIT       1 MiB LDIR block transfer and final comparison
+       CRC16      4,096 CRC-16/CCITT-FALSE reference vectors
+       DISKTEST   D: write, reopen, check and remove FTXBENCH.TMP
+       Example source: TYPE BLIT.MAC
+       Rebuild: ZSM4 =BLIT   then   LINK BLIT
+
+  C:   Type BASIC. Import .BAS sources using the GitHub lab guide.
+       SCOPE      Sine and cosine plot with unit circle check
+       CRYSTAL    Rule 90 cellular automaton in green phosphor
+       SIEVE      Find all primes through 2000
+       PI         1000 floating-point corrections to pi
+       SORT       Shell sort and verify 257 shuffled integers
+       After import: LOAD "SCOPE.BBC" then RUN. Use QUIT to exit.
+
+  Time between [ and ] with a stopwatch. Wait for PASS or FAIL.
+  Return here from any drive with TYPE A:LAB.TXT

@@ -1,0 +1,40 @@
+; Check 32 KiB of transient RAM at 4000-BFFF.
+        CSEG
+START:  LD DE,TITLE
+        LD C,9
+        CALL 5
+        LD B,0
+AGAIN:  LD HL,4000H
+FILL:   LD A,H
+        XOR L
+        XOR B
+        LD (HL),A
+        INC HL
+        LD A,H
+        CP 0C0H
+        JR NZ,FILL
+        LD HL,4000H
+CHECK:  LD A,H
+        XOR L
+        XOR B
+        CP (HL)
+        JR NZ,FAIL
+        INC HL
+        LD A,H
+        CP 0C0H
+        JR NZ,CHECK
+        LD A,B
+        CPL
+        LD B,A
+        OR A
+        JR NZ,AGAIN
+        LD DE,GOOD
+        JR SHOW
+FAIL:   LD DE,BAD
+SHOW:   LD C,9
+        CALL 5
+        JP 0
+TITLE:  DB 'RAMSCAN / 4000-BFFF / address XOR + inverse [','$'
+GOOD:   DB '] PASS  65536 bytes checked',13,10,'$'
+BAD:    DB '] FAIL  RAM mismatch',13,10,'$'
+        END START

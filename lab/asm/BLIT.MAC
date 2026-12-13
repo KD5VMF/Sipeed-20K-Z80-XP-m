@@ -1,0 +1,40 @@
+; Copy 4 KiB 256 times. Compare final block byte by byte.
+        CSEG
+START:  LD HL,4000H
+SEED:   LD A,L
+        XOR H
+        LD (HL),A
+        INC HL
+        LD A,H
+        CP 50H
+        JR NZ,SEED
+        LD DE,TITLE
+        LD C,9
+        CALL 5
+        XOR A
+BLIT:   LD HL,4000H
+        LD DE,5000H
+        LD BC,1000H
+        LDIR
+        DEC A
+        JR NZ,BLIT
+        LD HL,4000H
+        LD DE,5000H
+CMP:    LD A,(DE)
+        CP (HL)
+        JR NZ,FAIL
+        INC DE
+        INC HL
+        LD A,H
+        CP 50H
+        JR NZ,CMP
+        LD DE,GOOD
+        JR SHOW
+FAIL:   LD DE,BAD
+SHOW:   LD C,9
+        CALL 5
+        JP 0
+TITLE:  DB 'BLIT / 1 MiB LDIR + final compare [','$'
+GOOD:   DB '] PASS  4096 bytes match',13,10,'$'
+BAD:    DB '] FAIL',13,10,'$'
+        END START

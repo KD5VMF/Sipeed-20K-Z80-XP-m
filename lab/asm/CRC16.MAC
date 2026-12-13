@@ -1,0 +1,46 @@
+; CCITT-FALSE known vector, initial FFFF, polynomial 1021.
+        CSEG
+START:  LD DE,TITLE
+        LD C,9
+        CALL 5
+        LD BC,4096
+REPEAT: PUSH BC
+        LD HL,0FFFFH
+        LD DE,VECTOR
+        LD C,9
+OCTET:  LD A,(DE)
+        INC DE
+        XOR H
+        LD H,A
+        LD B,8
+BITLP:  ADD HL,HL
+        JR NC,SKIP
+        LD A,H
+        XOR 10H
+        LD H,A
+        LD A,L
+        XOR 21H
+        LD L,A
+SKIP:   DJNZ BITLP
+        DEC C
+        JR NZ,OCTET
+        POP BC
+        LD DE,29B1H
+        OR A
+        SBC HL,DE
+        JR NZ,FAIL
+        DEC BC
+        LD A,B
+        OR C
+        JR NZ,REPEAT
+        LD DE,GOOD
+        JR SHOW
+FAIL:   LD DE,BAD
+SHOW:   LD C,9
+        CALL 5
+        JP 0
+VECTOR: DB '123456789'
+TITLE:  DB 'CRC16 / CCITT-FALSE / 4096 vectors [','$'
+GOOD:   DB '] PASS  CRC=29B1',13,10,'$'
+BAD:    DB '] FAIL',13,10,'$'
+        END START
